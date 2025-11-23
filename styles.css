@@ -1,0 +1,206 @@
+/* styles.css
+   Royal Navy Export theme — responsive single-page layout
+   Replace --hero-image with your premium peanut+spices image when available.
+*/
+
+:root{
+  --navy: #0b2240;         /* main navy */
+  --navy-dark: #071a31;
+  --accent-blue: #1462d6;  /* Explore button */
+  --wh-green: #25D366;     /* WhatsApp green */
+  --gold: #c9a24a;
+  --muted: #8a95a6;
+  --bg: #f7f8fb;
+  --hero-image: url('/mnt/data/SK.jpeg'); /* replace with hero photo path */
+  --container-w: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#113;
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container */
+.container{
+  max-width:var(--container-w);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  border-bottom:1px solid rgba(15,25,40,0.06);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:14px 0;
+}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:62px;
+  height:62px;
+  object-fit:contain;
+  border-radius:8px;
+  background:linear-gradient(180deg, #072036, #0b3656);
+  padding:8px;
+}
+.brand-name{
+  font-family:"Playfair Display", Georgia, serif;
+  font-size:18px;
+  color:var(--navy-dark);
+  font-weight:700;
+}
+.brand-slogan{
+  font-size:12px;color:var(--muted);
+}
+
+/* Nav */
+.nav a{margin-left:18px;text-decoration:none;color:var(--navy-dark);font-weight:600}
+.nav .btn-explore{
+  margin-left:22px;
+  padding:8px 14px;
+  border-radius:8px;
+  background:var(--accent-blue);
+  color:white;
+  text-decoration:none;
+}
+
+/* Hero */
+.hero{
+  min-height:62vh;
+  display:flex;
+  align-items:center;
+  color:white;
+  background-image: linear-gradient(180deg, rgba(7,18,34,0.72), rgba(7,18,34,0.72)), var(--hero-image);
+  background-size:cover;
+  background-position:center;
+}
+.hero-overlay{width:100%}
+.hero-content{
+  padding:80px 20px;
+  color: #fff;
+}
+.hero-title{
+  font-family:"Playfair Display", serif;
+  font-size:44px;
+  margin:0 0 8px;
+  letter-spacing:0.3px;
+}
+.hero-sub{
+  color:rgba(255,255,255,0.92);
+  max-width:760px;
+  margin-bottom:18px;
+}
+.hero-cta .btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  margin-right:12px;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+}
+.btn-explore{
+  background:var(--accent-blue);
+  color:white;
+}
+.btn-whatsapp{
+  background:var(--wh-green);
+  color:#06341a;
+}
+.wh-icon{width:18px;height:18px;fill:currentColor}
+
+/* Sections */
+.section{
+  padding:56px 0;
+  background:transparent;
+}
+.section-title{
+  font-family:"Playfair Display", serif;
+  font-size:28px;
+  color:var(--navy-dark);
+  margin:0 0 8px;
+}
+.section-lead{color:var(--muted);margin-bottom:22px}
+
+/* Products grid */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(9,20,35,0.06);
+  display:flex;
+  flex-direction:column;
+  min-height:220px;
+}
+.card-media{
+  height:120px;
+  background-size:cover;
+  background-position:center;
+}
+.card-media.seed{
+  background-image: linear-gradient(120deg, rgba(11,34,64,0.08), rgba(11,34,64,0.02)), url('/mnt/data/SK.jpeg');
+}
+.card-media.spice{
+  background-image: linear-gradient(120deg, rgba(227,81,50,0.06), rgba(11,34,64,0.02)), url('/mnt/data/SK.jpeg');
+}
+.card-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:16px;font-family:"Playfair Display", serif}
+.card p{flex:1;margin:0 0 8px;color:var(--muted);font-size:14px}
+.card-meta{font-size:12px;color:#667084}
+
+/* Actions */
+.products-actions{margin-top:18px;display:flex;gap:12px}
+.products-actions .btn{padding:10px 14px;border-radius:8px;text-decoration:none}
+
+/* About grid */
+.about-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.about-contact-card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(9,20,35,0.04)}
+
+/* Contact form */
+.contact-form{background:white;padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(11,34,64,0.06)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;color:#2b3b4a}
+input,textarea{
+  margin-top:6px;padding:10px;border:1px solid #e6eef6;border-radius:8px;width:100%;
+  font-size:14px;font-family:inherit;
+}
+label.full{grid-column:1/-1}
+.form-actions{margin-top:12px;display:flex;gap:12px;align-items:center}
+.form-note{margin-top:10px;color:var(--muted)}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg, #071a31, #041125);color:#cfe7ff;padding:24px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.link{color:#dfefff;text-decoration:underline}
+
+/* Responsive */
+@media (max-width:900px){
+  .header-inner{flex-direction:column;align-items:flex-start}
+  .about-grid{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .hero-content{padding:48px 12px}
+  .hero-title{font-size:28px}
+}
